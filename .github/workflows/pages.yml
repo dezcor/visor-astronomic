@@ -28,7 +28,7 @@ jobs:
       - name: Preparar el sitio
         run: |
           mkdir _site
-          cp -r index.html estilos.css fotos.js visor.js imagenes _site/
+          cp -r index.html estilos.css fotos.js visor.js imagenes v2 _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
