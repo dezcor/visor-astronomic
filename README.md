@@ -19,4 +19,4 @@ y abrir http://localhost:8000 (o http://localhost:8000/v2/ para la v2).
 
 ## Despliegue
 
-El flujo `.github/workflows/pages.yml` publica el sitio en GitHub Pages en cada push a `main`. Requiere que el repo sea público y que Pages esté configurado con **Source: GitHub Actions** (Settings → Pages).
+GitHub Pages publica el sitio directamente desde la rama `main` (Settings → Pages → Deploy from a branch) en cada push. El archivo `.nojekyll` hace que se sirva tal cual, sin procesarlo con Jekyll.
