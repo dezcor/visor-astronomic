@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Visor astronómico · primera versión</title>
+  <meta name="claude:search" content="Galería de fotos nocturnas del cielo tomadas con móvil, en su primera versión de revelado y con los objetos identificados después, abierta con una toma destacada de la Vía Láctea y seguida de las tomas en una línea de tiempo por noches que avanza hacia la derecha, o en lista. Un visor amplía cada toma y dibuja encima estrellas, figuras del cielo, cúmulos, galaxias y planetas identificados; se acerca con la rueda o los botones, se arrastra para moverse y se elige un punto para centrarlo, con enlace a su artículo de Wikipedia. Interfaz oscura tipo planetario o atlas estelar.">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="fotos.js"></script>
+  <script defer src="visor.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">✦</span>
+      <h1>Visor astronómico</h1>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-sky" id="hero-sky">
+      <img id="hero-photo" src="imagenes/destacada.jpg" alt="La Vía Láctea sobre una tapia de ladrillo, con estrellas y cúmulos señalados" fetchpriority="high">
+      <svg id="hero-marks" class="marks" aria-hidden="true"></svg>
+    </div>
+    <div class="hero-text" id="hero-text">
+      <p class="hero-kicker">Toma destacada · 2 nov 2026, 21:35</p>
+      <h2 id="hero-title">La Vía Láctea y el Triángulo de Verano</h2>
+      <p class="hero-stats" id="hero-stats"></p>
+      <p class="hero-kinds" id="hero-kinds"></p>
+      <button type="button" class="hero-open" id="hero-open">Ver en el visor <span aria-hidden="true">›</span></button>
+    </div>
+  </section>
+
+  <main class="catalog">
+    <section aria-labelledby="gallery-title">
+      <div class="catalog-heading">
+        <h2 id="gallery-title">Tomas</h2>
+        <span id="gallery-count" class="quiet"></span>
+        <div class="view-switch" role="group" aria-label="Vista de las tomas">
+          <button type="button" data-view="lista" aria-pressed="false">Lista</button>
+          <button type="button" data-view="linea" aria-pressed="true">Línea de tiempo</button>
+        </div>
+      </div>
+      <p id="catalog-status" class="catalog-status quiet" role="status" hidden></p>
+      <ul class="gallery-list" id="gallery" hidden></ul>
+      <div class="timeline" id="timeline">
+        <div class="tl-scroll" id="tl-scroll" tabindex="0" role="region" aria-label="Línea de tiempo de las tomas. Desplázate hacia la derecha para avanzar.">
+          <ol class="tl-track" id="tl-track"></ol>
+        </div>
+        <div class="tl-controls">
+          <button type="button" class="square tl-step" id="tl-previous" aria-label="Retroceder en el tiempo">‹</button>
+          <button type="button" class="square tl-step" id="tl-next" aria-label="Avanzar en el tiempo">›</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="viewer-dialog" id="viewer-dialog" aria-labelledby="photo-title">
+    <section class="viewer" id="viewer" aria-labelledby="photo-title">
+      <header class="viewer-heading viewer-chrome">
+        <button type="button" class="icon-action close-action" id="close-viewer" title="Volver a la lista (Esc)" aria-label="Volver a la lista" autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="photo-heading">
+          <h2 id="photo-title"></h2>
+          <p id="photo-id" class="quiet"></p>
+        </div>
+        <div class="viewer-actions">
+          <button type="button" class="icon-action points-toggle" id="points-toggle" aria-controls="scene" aria-label="Mostrar marcas" title="Mostrar marcas" hidden>
+            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 12C4.6 8.7 7.8 6.5 12 6.5S19.4 8.7 21.5 12C19.4 15.3 16.2 17.5 12 17.5S4.6 15.3 2.5 12Z"/>
+              <circle cx="12" cy="12" r="2.7"/>
+              <g class="eye-slash">
+                <path d="M4 4L20 20" stroke="#090b10" stroke-width="4.3"/>
+                <path d="M4 4L20 20"/>
+              </g>
+            </svg>
+          </button>
+          <button type="button" class="icon-action" id="expand" title="Pantalla completa (F)" aria-label="Expandir a pantalla completa">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="viewer-content">
+        <div id="stage" class="stage" tabindex="0" role="region" aria-label="Foto ampliable. Usa la rueda para acercar y arrastra para moverte.">
+          <div id="scene" class="scene">
+            <img id="photo" draggable="false" alt="" hidden>
+          </div>
+          <svg id="marks" class="marks" aria-hidden="true"></svg>
+          <p id="stage-message" class="stage-message" role="status" hidden></p>
+        </div>
+
+        <aside class="points viewer-chrome" id="viewer-points" aria-labelledby="points-title" hidden>
+          <div class="panel-heading">
+            <h2 id="points-title">Puntos destacados</h2>
+            <span class="quiet" id="point-count"></span>
+            <button type="button" class="text-action" id="show-all-points" hidden>Ver todos</button>
+          </div>
+          <p class="point-help">Selecciona un punto para acercarte a él; la flecha abre su artículo en Wikipedia.</p>
+          <div id="point-list" class="point-list"></div>
+        </aside>
+      </div>
+
+      <div class="viewer-footer viewer-chrome">
+        <div class="navigation" aria-label="Navegar entre fotos">
+          <button type="button" class="square" id="previous" title="Foto anterior (←)" aria-label="Foto anterior">‹</button>
+          <span id="photo-counter" class="quiet"></span>
+          <button type="button" class="square" id="next" title="Foto siguiente (→)" aria-label="Foto siguiente">›</button>
+        </div>
+        <div class="zoom-tools" aria-label="Zoom de la foto">
+          <button type="button" class="square" id="zoom-out" title="Alejar (-)" aria-label="Alejar">−</button>
+          <output id="zoom-value" aria-label="Zoom relativo al ajuste">100 %</output>
+          <button type="button" class="square" id="zoom-in" title="Acercar (+)" aria-label="Acercar">+</button>
+          <button type="button" class="fit" id="fit" title="Ajustar (0)">Ajustar</button>
+        </div>
+      </div>
+
+    </section>
+  </dialog>
+</body>
+</html>
